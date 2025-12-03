@@ -1,0 +1,119 @@
+{
+  "India": {
+    "Maharashtra": {
+      "Mumbai": ["Andheri", "Bandra", "Borivali", "Dadar", "Kurla", "Malad", "Goregaon", "Powai", "Chembur", "Vikhroli"],
+      "Pune": ["Kothrud", "Hadapsar", "Viman Nagar", "Shivajinagar", "Deccan", "Wakad", "Hinjewadi", "Baner", "Aundh"],
+      "Nagpur": ["Dharampeth", "Sitabuldi", "Ramdaspeth", "Sadar", "Kamptee"],
+      "Thane": ["Thane West", "Thane East", "Ghodbunder", "Majiwada"],
+      "Nashik": ["Nashik Road", "College Road", "Ashok Stambh", "Gangapur Road"]
+    },
+    "Karnataka": {
+      "Bangalore": ["Whitefield", "Koramangala", "Indiranagar", "HSR Layout", "Jayanagar", "Marathahalli", "Electronic City", "BTM Layout", "JP Nagar", "Yelahanka"],
+      "Mysore": ["Jayanagar", "Kuvempunagar", "VV Mohalla", "Vijayanagar", "Hebbal"],
+      "Mangalore": ["Hampankatta", "Balmatta", "Kottara", "Bejai"],
+      "Hubli": ["Vidyanagar", "Unkal", "Gokul Road"],
+      "Belgaum": ["Camp Area", "Tilakwadi", "Angol"]
+    },
+    "Delhi": {
+      "Central Delhi": ["Connaught Place", "Karol Bagh", "Paharganj", "Chandni Chowk"],
+      "South Delhi": ["Saket", "Hauz Khas", "Lajpat Nagar", "Defence Colony", "Greater Kailash"],
+      "North Delhi": ["Model Town", "Rohini", "Pitampura"],
+      "East Delhi": ["Preet Vihar", "Mayur Vihar", "Laxmi Nagar"],
+      "West Delhi": ["Janakpuri", "Rajouri Garden", "Vikaspuri", "Dwarka"]
+    },
+    "Tamil Nadu": {
+      "Chennai": ["T Nagar", "Adyar", "Anna Nagar", "Velachery", "Tambaram", "Mylapore", "Guindy", "Porur"],
+      "Coimbatore": ["RS Puram", "Gandhipuram", "Peelamedu", "Saibaba Colony"],
+      "Madurai": ["Anna Nagar", "Goripalayam", "KK Nagar", "Thiruparankundram"],
+      "Tiruchirappalli": ["Srirangam", "Thillai Nagar", "KK Nagar"],
+      "Salem": ["Fairlands", "Suramangalam", "Shevapet"]
+    },
+    "West Bengal": {
+      "Kolkata": ["Salt Lake", "Park Street", "Ballygunge", "New Town", "Howrah", "Dum Dum", "Behala", "Tollygunge"],
+      "Siliguri": ["Pradhan Nagar", "Matigara", "Dagapur"],
+      "Durgapur": ["City Centre", "Benachity", "Steel Township"],
+      "Asansol": ["Burnpur", "Kanyapur", "Sen Raleigh"]
+    },
+    "Uttar Pradesh": {
+      "Lucknow": ["Hazratganj", "Gomti Nagar", "Alambagh", "Aminabad", "Indira Nagar"],
+      "Kanpur": ["Civil Lines", "Kakadeo", "Kidwai Nagar", "Swaroop Nagar"],
+      "Ghaziabad": ["Indirapuram", "Vaishali", "Kaushambi", "Raj Nagar"],
+      "Agra": ["Taj Ganj", "Civil Lines", "Kamla Nagar"],
+      "Varanasi": ["Cantonment", "Lanka", "Sigra", "Bhelupur"],
+      "Noida": ["Sector 18", "Sector 62", "Sector 15", "Sector 50"]
+    },
+    "Gujarat": {
+      "Ahmedabad": ["Satellite", "Naranpura", "Vastrapur", "Maninagar", "Bopal"],
+      "Surat": ["Adajan", "Vesu", "Athwa", "Katargam"],
+      "Vadodara": ["Alkapuri", "Akota", "Maneja", "Gotri"],
+      "Rajkot": ["Raiya Road", "University Road", "Kalawad Road"]
+    },
+    "Rajasthan": {
+      "Jaipur": ["Malviya Nagar", "Vaishali Nagar", "Mansarovar", "C Scheme", "Tonk Road"],
+      "Jodhpur": ["Ratanada", "Shastri Nagar", "Paota"],
+      "Udaipur": ["Fateh Sagar", "Hiran Magri", "Sector 11"],
+      "Kota": ["Vigyan Nagar", "Dadabari", "Talwandi"]
+    },
+    "Madhya Pradesh": {
+      "Indore": ["Vijay Nagar", "South Tukoganj", "MR 10", "Palasia"],
+      "Bhopal": ["MP Nagar", "Arera Colony", "Kolar", "Bawadiya Kalan"],
+      "Jabalpur": ["Napier Town", "Civil Lines", "Vijay Nagar"],
+      "Gwalior": ["Lashkar", "Morar", "City Centre"]
+    },
+    "Telangana": {
+      "Hyderabad": ["Banjara Hills", "Jubilee Hills", "Madhapur", "Gachibowli", "Kondapur", "Begumpet", "Secunderabad"],
+      "Warangal": ["Hanumakonda", "Kazipet", "Hanamkonda"],
+      "Nizamabad": ["Armoor", "Bodhan"]
+    },
+    "Andhra Pradesh": {
+      "Visakhapatnam": ["MVP Colony", "Madhurawada", "Gajuwaka", "Dwaraka Nagar"],
+      "Vijayawada": ["Governorpet", "MG Road", "Benz Circle", "Patamata"],
+      "Guntur": ["Arundelpet", "Brodipet", "Lakshmipuram"],
+      "Tirupati": ["Renigunta", "Tiruchanoor"]
+    },
+    "Kerala": {
+      "Thiruvananthapuram": ["Pattom", "Vazhuthacaud", "Kowdiar", "Sasthamangalam"],
+      "Kochi": ["Edappally", "Kakkanad", "Palarivattom", "Marine Drive"],
+      "Kozhikode": ["Mavoor Road", "West Hill", "Palazhi"],
+      "Thrissur": ["Swaraj Round", "East Fort", "Punkunnam"]
+    },
+    "Punjab": {
+      "Ludhiana": ["Civil Lines", "Sarabha Nagar", "Model Town"],
+      "Amritsar": ["Ranjit Avenue", "Lawrence Road", "Majitha Road"],
+      "Jalandhar": ["Model Town", "Civil Lines", "Rama Mandi"],
+      "Patiala": ["Mall Road", "Tripuri"]
+    },
+    "Haryana": {
+      "Gurgaon": ["DLF Phase 1-5", "Sector 56", "Sohna Road", "MG Road"],
+      "Faridabad": ["Sector 16", "NIT", "Old Faridabad"],
+      "Panipat": ["GT Road", "Model Town"],
+      "Ambala": ["Ambala Cantt", "Ambala City"]
+    },
+    "Bihar": {
+      "Patna": ["Boring Road", "Kankarbagh", "Danapur", "Raja Bazar"],
+      "Gaya": ["Civil Lines", "City Centre"],
+      "Bhagalpur": ["Adampur", "Tilka Manjhi"],
+      "Muzaffarpur": ["Mithanpura", "Brahmpura"]
+    },
+    "Odisha": {
+      "Bhubaneswar": ["Kharavel Nagar", "Saheed Nagar", "Chandrasekharpur", "Patia"],
+      "Cuttack": ["Link Road", "Buxi Bazaar", "Jobra"],
+      "Rourkela": ["Civil Township", "Panposh Road"]
+    },
+    "Assam": {
+      "Guwahati": ["Paltan Bazaar", "Fancy Bazaar", "Ulubari", "Christian Basti"],
+      "Dibrugarh": ["Chowkidinghee", "Mancotta Road"],
+      "Silchar": ["Trunk Road", "Ambicapatty"]
+    },
+    "Jharkhand": {
+      "Ranchi": ["Doranda", "Lalpur", "Hinoo", "Morabadi"],
+      "Jamshedpur": ["Bistupur", "Sakchi", "Sonari"],
+      "Dhanbad": ["Bank More", "Hirapur"]
+    },
+    "Chhattisgarh": {
+      "Raipur": ["Civil Lines", "Pandri", "Telibandha"],
+      "Bhilai": ["Nehru Nagar", "Sector 1", "Smriti Nagar"],
+      "Bilaspur": ["Vyapar Vihar", "Mangla"]
+    }
+  }
+}

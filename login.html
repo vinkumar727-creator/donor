@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Login to NearbyDonor to access your donor or patient dashboard and manage blood donation requests.">
+
+    <title>Login - NearbyDonor</title>
+
+    <link rel="icon" type="image/png" href="./assets/images/nearbydonor_logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css">
+</head>
+
+<body>
+    <!-- Navigation Header -->
+    <nav class="navbar" role="navigation" aria-label="Main navigation">
+        <div class="container navbar-container">
+            <a href="index.html" class="navbar-brand" aria-label="NearbyDonor Home">
+                <img src="./assets/images/nearbydonor_logo_1764780411876.png" alt="NearbyDonor Logo"
+                    class="navbar-logo">
+                <span>NearbyDonor</span>
+            </a>
+
+            <button class="navbar-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+                <span class="navbar-toggle-bar"></span>
+                <span class="navbar-toggle-bar"></span>
+                <span class="navbar-toggle-bar"></span>
+            </button>
+
+            <ul class="navbar-menu">
+                <li><a href="index.html" class="navbar-link">Home</a></li>
+                <li><a href="find-donor.html" class="navbar-link">Find Donor</a></li>
+                <li><a href="about.html" class="navbar-link">About</a></li>
+                <li><a href="resources.html" class="navbar-link">Resources</a></li>
+                <li><a href="register.html" class="btn btn-primary btn-sm">Register</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Login Section -->
+    <section class="section">
+        <div class="container" style="max-width: 500px;">
+            <div class="card">
+                <div class="text-center mb-6">
+                    <h1 style="margin-bottom: 0.5rem;">Welcome Back</h1>
+                    <p class="text-gray-600">Login to access your dashboard</p>
+                </div>
+
+                <form id="loginForm" data-validate>
+                    <div class="form-group">
+                        <label for="loginEmail" class="form-label form-label-required">Email or Mobile</label>
+                        <input type="text" id="loginEmail" name="email" class="form-input"
+                            placeholder="yourname@example.com or 9876543210" required autocomplete="username">
+                        <span class="form-error"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="loginPassword" class="form-label form-label-required">Password</label>
+                        <input type="password" id="loginPassword" name="password" class="form-input"
+                            placeholder="Enter your password" required autocomplete="current-password">
+                        <span class="form-error"></span>
+                    </div>
+
+                    <div class="flex items-center justify-between mb-6">
+                        <label class="form-check-label">
+                            <input type="checkbox" name="remember" class="form-checkbox">
+                            Remember me
+                        </label>
+                        <a href="#forgot-password" class="text-primary" style="font-size: 0.875rem;">
+                            Forgot password?
+                        </a>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block btn-lg"
+                        onclick="event.preventDefault(); alert('Login successful! (Demo)'); window.location.href='donor-dashboard.html';">
+                        Login
+                    </button>
+
+                    <div class="text-center mt-6">
+                        <p class="text-gray-600">
+                            Don't have an account?
+                            <a href="register.html" class="text-primary font-weight-semibold">Register here</a>
+                        </p>
+                    </div>
+                </form>
+
+                <div style="border-top: 1px solid var(--color-gray-200); margin: 2rem 0; padding-top: 2rem;">
+                    <p class="text-center text-gray-600" style="font-size: 0.875rem; margin-bottom: 1rem;">
+                        Or login with
+                    </p>
+                    <div class="grid grid-cols-2 gap-3">
+                        <button class="btn btn-outline btn-block" onclick="alert('Google login coming soon! (Demo)')">
+                            <span style="font-size: 1.2rem;">G</span> Google
+                        </button>
+                        <button class="btn btn-outline btn-block" onclick="alert('Phone login coming soon! (Demo)')">
+                            <span style="font-size: 1.2rem;">📱</span> Phone
+                        </button>
+                    </div>
+                </div>
+
+                <div class="alert alert-info mt-6" style="font-size: 0.875rem;">
+                    <strong>🔒 Your security matters:</strong> We use industry-standard encryption
+                    and security measures to protect your account. Enable 2FA for additional security.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-bottom" style="padding-top: 0; border-top: none;">
+                <p>
+                    © 2024 NearbyDonor. All rights reserved. |
+                    <a href="privacy-policy.html">Privacy</a> |
+                    <a href="terms-of-use.html">Terms</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="./script.js"></script>
+</body>
+
+</html>

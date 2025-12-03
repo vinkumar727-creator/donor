@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Donor Dashboard - Manage your blood donor profile, availability, and donation history on NearbyDonor.">
+
+    <title>Donor Dashboard - NearbyDonor</title>
+
+    <link rel="icon" type="image/png" href="./assets/images/nearbydonor_logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css">
+</head>
+
+<body>
+    <!-- Navigation Header -->
+    <nav class="navbar" role="navigation" aria-label="Main navigation">
+        <div class="container navbar-container">
+            <a href="index.html" class="navbar-brand" aria-label="NearbyDonor Home">
+                <img src="./assets/images/nearbydonor_logo_1764780411876.png" alt="NearbyDonor Logo"
+                    class="navbar-logo">
+                <span>NearbyDonor</span>
+            </a>
+
+            <button class="navbar-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+                <span class="navbar-toggle-bar"></span>
+                <span class="navbar-toggle-bar"></span>
+                <span class="navbar-toggle-bar"></span>
+            </button>
+
+            <ul class="navbar-menu">
+                <li><a href="index.html" class="navbar-link">Home</a></li>
+                <li><a href="donor-dashboard.html" class="navbar-link">My Dashboard</a></li>
+                <li><a href="resources.html" class="navbar-link">Resources</a></li>
+                <li><a href="#" class="navbar-link"
+                        onclick="alert('Logout successful! (Demo)'); window.location.href='index.html';">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Dashboard Header -->
+    <section class="section-sm" style="background: linear-gradient(135deg, #fff5f7 0%, #ffffff 100%);">
+        <div class="container">
+            <div class="flex items-center justify-between" style="flex-wrap: wrap; gap: 1rem;">
+                <div>
+                    <h1 style="margin-bottom: 0.5rem;">Welcome back, Donor!</h1>
+                    <p class="text-gray-600">Manage your profile and track your life-saving impact</p>
+                </div>
+                <div class="blood-badge">O+</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Cards -->
+    <section class="section-sm">
+        <div class="container">
+            <div class="grid grid-cols-4 gap-4">
+                <div class="card text-center">
+                    <div class="stat-number" style="font-size: 2rem;">5</div>
+                    <div class="stat-label">Total Donations</div>
+                </div>
+                <div class="card text-center">
+                    <div class="stat-number" style="font-size: 2rem; color: var(--color-success);">✅</div>
+                    <div class="stat-label">Available</div>
+                </div>
+                <div class="card text-center">
+                    <div class="stat-number" style="font-size: 2rem;">32</div>
+                    <div class="stat-label">Days Since Last</div>
+                </div>
+                <div class="card text-center">
+                    <div class="stat-number" style="font-size: 2rem;">58</div>
+                    <div class="stat-label">Days Until Eligible</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="section">
+        <div class="container">
+            <div class="grid grid-cols-1 gap-8" style="grid-template-columns: 2fr 1fr;">
+                <!-- Profile Management -->
+                <div>
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Donor Profile</h3>
+                            <p class="text-gray-600">Keep your information up to date to help patients find you</p>
+                        </div>
+
+                        <form id="donorProfileForm" data-validate>
+                            <!-- Personal Information -->
+                            <h4 style="margin-bottom: 1rem;">Personal Information</h4>
+
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="form-group">
+                                    <label for="fullName" class="form-label form-label-required">Full Name</label>
+                                    <input type="text" id="fullName" name="fullName" class="form-input"
+                                        value="John Donor" required>
+                                    <span class="form-error"></span>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="age" class="form-label form-label-required">Age</label>
+                                    <input type="number" id="age" name="age" class="form-input" value="32" min="18"
+                                        max="65" required>
+                                    <span class="form-error"></span>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="form-group">
+                                    <label for="donorGender" class="form-label form-label-required">Gender</label>
+                                    <select id="donorGender" name="gender" class="form-select" required>
+                                        <option value="Male" selected>Male</option>
+                                        <option value="Female">Female</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                    <span class="form-error"></span>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="donorBloodGroup" class="form-label form-label-required">Blood
+                                        Group</label>
+                                    <select id="donorBloodGroup" name="bloodGroup" class="form-select" required>
+                                        <option value="O+" selected>O+</option>
+                                        <option value="O-">O-</option>
+                                        <option value="A+">A+</option>
+                                        <option value="A-">A-</option>
+                                        <option value="B+">B+</option>
+                                        <option value="B-">B-</option>
+                                        <option value="AB+">AB+</option>
+                                        <option value="AB-">AB-</option>
+                                    </select>
+                                    <span class="form-error"></span>
+                                </div>
+                            </div>
+
+                            <!-- Contact Information -->
+                            <h4 style="margin-top: 2rem; margin-bottom: 1rem;">Contact Information</h4>
+
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="form-group">
+                                    <label for="email" class="form-label form-label-required">Email</label>
+                                    <input type="email" id="email" name="email" class="form-input"
+                                        value="john@example.com" required>
+                                    <span class="form-error"></span>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="phone" class="form-label form-label-required">Phone</label>
+                                    <input type="tel" id="phone" name="phone" class="form-input" value="9876543210"
+                                        required>
+                                    <span class="form-error"></span>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">Contact Preferences</label>
+                                <div class="flex gap-4">
+                                    <label class="form-check-label">
+                                        <input type="checkbox" name="contactEmail" class="form-checkbox" checked>
+                                        Email
+                                    </label>
+                                    <label class="form-check-label">
+                                        <input type="checkbox" name="contactPhone" class="form-checkbox" checked>
+                                        Phone
+                                    </label>
+                                    <label class="form-check-label">
+                                        <input type="checkbox" name="contactSMS" class="form-checkbox">
+                                        SMS
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Location -->
+                            <h4 style="margin-top: 2rem; margin-bottom: 1rem;">Location</h4>
+
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="form-group">
+                                    <label for="donorCity" class="form-label form-label-required">City</label>
+                                    <input type="text" id="donorCity" name="city" class="form-input" value="Mumbai"
+                                        required>
+                                    <span class="form-error"></span>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="area" class="form-label">Area/Locality</label>
+                                    <input type="text" id="area" name="area" class="form-input" value="Andheri West">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="pincode" class="form-label">Pincode</label>
+                                <input type="text" id="pincode" name="pincode" class="form-input" value="400053"
+                                    pattern="[0-9]{6}">
+                            </div>
+
+                            <!-- Donation Information -->
+                            <h4 style="margin-top: 2rem; margin-bottom: 1rem;">Donation Information</h4>
+
+                            <div class="form-group">
+                                <label for="lastDonationDate" class="form-label">Last Donation Date</label>
+                                <input type="date" id="lastDonationDate" name="lastDonation" class="form-input"
+                                    value="2024-11-01">
+                                <span class="form-help">This helps us calculate your eligibility</span>
+                                <span class="form-error"></span>
+                            </div>
+
+                            <div id="eligibilityMessage"></div>
+
+                            <div class="form-group">
+                                <label class="form-check-label">
+                                    <input type="checkbox" id="medicalEligibility" name="medicalEligibility"
+                                        class="form-checkbox" checked>
+                                    I declare that I am medically fit to donate blood
+                                </label>
+                                <span class="form-help">
+                                    Please consult with a doctor if you have any medical conditions
+                                </span>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-check-label">
+                                    <input type="checkbox" id="availabilityToggle" name="available"
+                                        class="form-checkbox" checked>
+                                    I am currently available to donate
+                                </label>
+                                <span class="form-help">
+                                    Toggle this when you're available for donation requests
+                                </span>
+                            </div>
+
+                            <div class="flex gap-4 mt-6">
+                                <button type="submit" class="btn btn-primary">
+                                    Save Profile
+                                </button>
+                                <button type="reset" class="btn btn-outline">
+                                    Reset Changes
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Donation History -->
+                    <div class="card mt-8">
+                        <div class="card-header">
+                            <h3 class="card-title">Donation History</h3>
+                        </div>
+
+                        <div style="overflow-x: auto;">
+                            <table style="width: 100%; border-collapse: collapse;">
+                                <thead>
+                                    <tr style="background-color: var(--color-gray-100); text-align: left;">
+                                        <th style="padding: 0.75rem;">Date</th>
+                                        <th style="padding: 0.75rem;">Location</th>
+                                        <th style="padding: 0.75rem;">Units</th>
+                                        <th style="padding: 0.75rem;">Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr style="border-bottom: 1px solid var(--color-gray-200);">
+                                        <td style="padding: 0.75rem;">Nov 1, 2024</td>
+                                        <td style="padding: 0.75rem;">Lilavati Hospital, Mumbai</td>
+                                        <td style="padding: 0.75rem;">1 unit (450ml)</td>
+                                        <td style="padding: 0.75rem;">
+                                            <span class="badge badge-success">Completed</span>
+                                        </td>
+                                    </tr>
+                                    <tr style="border-bottom: 1px solid var(--color-gray-200);">
+                                        <td style="padding: 0.75rem;">Aug 5, 2024</td>
+                                        <td style="padding: 0.75rem;">Apollo Hospital, Mumbai</td>
+                                        <td style="padding: 0.75rem;">1 unit (450ml)</td>
+                                        <td style="padding: 0.75rem;">
+                                            <span class="badge badge-success">Completed</span>
+                                        </td>
+                                    </tr>
+                                    <tr style="border-bottom: 1px solid var(--color-gray-200);">
+                                        <td style="padding: 0.75rem;">May 12, 2024</td>
+                                        <td style="padding: 0.75rem;">Blood Camp, Andheri</td>
+                                        <td style="padding: 0.75rem;">1 unit (450ml)</td>
+                                        <td style="padding: 0.75rem;">
+                                            <span class="badge badge-success">Completed</span>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sidebar -->
+                <div>
+                    <!-- Next Eligible Date -->
+                    <div class="card">
+                        <h4 style="margin-bottom: 1rem;">Next Eligible Donation</h4>
+                        <div style="text-align: center; padding: 1rem;">
+                            <div style="font-size: 3rem; margin-bottom: 0.5rem;">📅</div>
+                            <div
+                                style="font-size: 1.5rem; font-weight: bold; color: var(--color-primary); margin-bottom: 0.5rem;">
+                                Jan 29, 2025
+                            </div>
+                            <p class="text-gray-600" style="font-size: 0.875rem;">
+                                You will be eligible to donate again in 58 days
+                            </p>
+                        </div>
+                        <div class="alert alert-warning" style="margin-top: 1rem; font-size: 0.875rem;">
+                            Remember to maintain a 90-day gap between donations for your safety.
+                        </div>
+                    </div>
+
+                    <!-- Profile Completion -->
+                    <div class="card mt-6">
+                        <h4 style="margin-bottom: 1rem;">Profile Completion</h4>
+                        <div style="margin-bottom: 0.5rem;">
+                            <div class="flex items-center justify-between" style="margin-bottom: 0.25rem;">
+                                <span style="font-size: 0.875rem;">85% Complete</span>
+                                <span class="badge badge-success">Good</span>
+                            </div>
+                            <div
+                                style="width: 100%; height: 8px; background-color: var(--color-gray-200); border-radius: var(--border-radius-full); overflow: hidden;">
+                                <div
+                                    style="width: 85%; height: 100%; background: linear-gradient(90deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);">
+                                </div>
+                            </div>
+                        </div>
+                        <ul style="margin-top: 1rem; font-size: 0.875rem; color: var(--color-gray-600);">
+                            <li style="margin-bottom: 0.5rem;">✅ Basic information</li>
+                            <li style="margin-bottom: 0.5rem;">✅ Contact details</li>
+                            <li style="margin-bottom: 0.5rem;">✅ Location</li>
+                            <li style="margin-bottom: 0.5rem;">⭕ Add profile photo</li>
+                        </ul>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div class="card mt-6">
+                        <h4 style="margin-bottom: 1rem;">Quick Actions</h4>
+                        <div class="flex flex-col gap-3">
+                            <a href="resources.html#donation-prep" class="btn btn-outline btn-block btn-sm">
+                                📖 Donation Preparation
+                            </a>
+                            <a href="resources.html#faq" class="btn btn-outline btn-block btn-sm">
+                                ❓ FAQ
+                            </a>
+                            <a href="donate.html" class="btn btn-outline btn-block btn-sm">
+                                💝 Support NearbyDonor
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Impact -->
+                    <div class="card mt-6"
+                        style="background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%); color: white;">
+                        <h4 style="color: white;">Your Impact</h4>
+                        <div style="text-align: center; padding: 1rem;">
+                            <div style="font-size: 3rem; margin-bottom: 0.5rem;">🏆</div>
+                            <div style="font-size: 2rem; font-weight: bold; margin-bottom: 0.5rem;">5</div>
+                            <p style="opacity: 0.95;">
+                                Lives potentially saved through your donations!
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>NearbyDonor</h4>
+                    <p>
+                        A non-profit social service platform created to connect patients with
+                        voluntary blood donors and save lives.
+                    </p>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="find-donor.html">Find a Donor</a></li>
+                        <li><a href="resources.html">Resources & FAQ</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <ul class="footer-links">
+                        <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                        <li><a href="terms-of-use.html">Terms of Use</a></li>
+                        <li><a href="report-misuse.html">Report Misuse</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <ul class="footer-links">
+                        <li>Email: contact@nearbydonor.org</li>
+                        <li>Support: support@nearbydonor.org</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>
+                    © 2024 NearbyDonor. All rights reserved. |
+                    <strong>This is a non-profit social service platform.</strong>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="./script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Search for nearby blood donors in India. Filter by location, blood group, and availability. Find the help you need quickly.">
+    <meta name="keywords" content="find blood donor, search donor, blood group, emergency blood, India">
+
+    <title>Find a Donor - NearbyDonor</title>
+
+    <link rel="icon" type="image/png" href="./assets/images/nearbydonor_logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css">
+</head>
+
+<body>
+    <!-- Navigation Header -->
+    <nav class="navbar" role="navigation" aria-label="Main navigation">
+        <div class="container navbar-container">
+            <a href="index.html" class="navbar-brand" aria-label="NearbyDonor Home">
+                <img src="./assets/images/nearbydonor_logo_1764780411876.png" alt="NearbyDonor Logo"
+                    class="navbar-logo">
+                <span>NearbyDonor</span>
+            </a>
+
+            <button class="navbar-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+                <span class="navbar-toggle-bar"></span>
+                <span class="navbar-toggle-bar"></span>
+                <span class="navbar-toggle-bar"></span>
+            </button>
+
+            <ul class="navbar-menu">
+                <li><a href="index.html" class="navbar-link">Home</a></li>
+                <li><a href="find-donor.html" class="navbar-link">Find Donor</a></li>
+                <li><a href="about.html" class="navbar-link">About</a></li>
+                <li><a href="resources.html" class="navbar-link">Resources</a></li>
+                <li><a href="donate.html" class="navbar-link">Support Us</a></li>
+                <li><a href="login.html" class="btn btn-secondary btn-sm">Login</a></li>
+                <li><a href="register.html" class="btn btn-primary btn-sm">Register</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="section-sm bg-white">
+        <div class="container">
+            <div class="text-center">
+                <h1>Find a Blood Donor</h1>
+                <p class="text-gray-600">
+                    Search for nearby donors by location, blood group, and availability
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search Section -->
+    <section class="section">
+        <div class="container">
+            <div class="grid grid-cols-1 gap-8" style="grid-template-columns: 1fr 2fr;">
+                <!-- Search Form -->
+                <div class="card" style="height: fit-content;">
+                    <h3 class="card-title">Search Filters</h3>
+
+                    <form id="donorSearchForm" data-validate>
+                        <!-- Location Filters -->
+                        <div class="form-group">
+                            <label for="country" class="form-label form-label-required">Country</label>
+                            <select id="country" name="country" class="form-select" required>
+                                <option value="">Select Country</option>
+                                <option value="India" selected>India</option>
+                            </select>
+                            <span class="form-error"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="state" class="form-label form-label-required">State</label>
+                            <select id="state" name="state" class="form-select" required>
+                                <option value="">Select State</option>
+                                <option value="Maharashtra">Maharashtra</option>
+                                <option value="Karnataka">Karnataka</option>
+                                <option value="Delhi">Delhi</option>
+                            </select>
+                            <span class="form-error"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="district" class="form-label">District</label>
+                            <select id="district" name="district" class="form-select" disabled>
+                                <option value="">Select District</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="city" class="form-label">City/Locality</label>
+                            <select id="city" name="city" class="form-select" disabled>
+                                <option value="">Select City</option>
+                            </select>
+                        </div>
+
+                        <!-- Blood Group -->
+                        <div class="form-group">
+                            <label for="bloodGroup" class="form-label form-label-required">Blood Group</label>
+                            <select id="bloodGroup" name="bloodGroup" class="form-select" required>
+                                <option value="">Select Blood Group</option>
+                                <option value="A+">A+</option>
+                                <option value="A-">A-</option>
+                                <option value="B+">B+</option>
+                                <option value="B-">B-</option>
+                                <option value="AB+">AB+</option>
+                                <option value="AB-">AB-</option>
+                                <option value="O+">O+</option>
+                                <option value="O-">O-</option>
+                            </select>
+                            <span class="form-error"></span>
+                        </div>
+
+                        <!-- Advanced Filters -->
+                        <details style="margin-bottom: 1.5rem;">
+                            <summary
+                                style="cursor: pointer; font-weight: 600; padding: 0.5rem 0; color: var(--color-primary);">
+                                Advanced Filters
+                            </summary>
+
+                            <div style="margin-top: 1rem;">
+                                <div class="form-group">
+                                    <label for="gender" class="form-label">Gender</label>
+                                    <select id="gender" name="gender" class="form-select">
+                                        <option value="">Any</option>
+                                        <option value="Male">Male</option>
+                                        <option value="Female">Female</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="ageMin" class="form-label">Minimum Age</label>
+                                    <input type="number" id="ageMin" name="ageMin" class="form-input" min="18" max="65"
+                                        placeholder="18">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="ageMax" class="form-label">Maximum Age</label>
+                                    <input type="number" id="ageMax" name="ageMax" class="form-input" min="18" max="65"
+                                        placeholder="65">
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-check-label">
+                                        <input type="checkbox" name="availableOnly" class="form-checkbox" checked>
+                                        Show available donors only
+                                    </label>
+                                </div>
+                            </div>
+                        </details>
+
+                        <button type="submit" class="btn btn-primary btn-block">
+                            🔍 Search Donors
+                        </button>
+
+                        <button type="reset" class="btn btn-outline btn-block mt-4">
+                            Clear Filters
+                        </button>
+                    </form>
+
+                    <div class="alert alert-info mt-6" style="font-size: 0.875rem;">
+                        <strong>Note:</strong> Currently serving India only. Global expansion coming soon!
+                    </div>
+                </div>
+
+                <!-- Search Results -->
+                <div>
+                    <div class="flex items-center justify-between mb-6">
+                        <h3>Search Results</h3>
+                        <span class="badge badge-gray" id="resultsCount">Search to see results</span>
+                    </div>
+
+                    <div id="searchResults">
+                        <div class="card text-center" style="padding: 4rem 2rem;">
+                            <div style="font-size: 4rem; margin-bottom: 1rem; opacity: 0.3;">🔍</div>
+                            <h4 style="color: var(--color-gray-600);">Start Your Search</h4>
+                            <p class="text-gray-600">
+                                Use the filters on the left to find blood donors near you.
+                                Select at least country, state, and blood group to begin.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Help Section -->
+    <section class="section bg-white">
+        <div class="container">
+            <div class="card"
+                style="background: linear-gradient(135deg, #fff5f7 0%, #ffffff 100%); border: 2px solid var(--color-primary-alpha);">
+                <h3 style="color: var(--color-primary);">Need Immediate Help?</h3>
+                <p class="text-gray-700">
+                    If you're in an emergency situation and need blood urgently, please:
+                </p>
+                <ul style="margin-left: 1.5rem; color: var(--color-gray-700);">
+                    <li>Contact your hospital's blood bank first</li>
+                    <li>Call emergency services: 108 (India)</li>
+                    <li>Create an account for faster donor matching</li>
+                    <li>Contact multiple donors from search results</li>
+                </ul>
+                <div class="flex gap-4 mt-4">
+                    <a href="register.html" class="btn btn-primary">Create Account</a>
+                    <a href="resources.html#faq" class="btn btn-outline">Learn More</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>NearbyDonor</h4>
+                    <p>
+                        A non-profit social service platform created to connect patients with
+                        voluntary blood donors and save lives.
+                    </p>
+                    <div class="footer-social">
+                        <a href="#" class="footer-social-link" aria-label="Facebook"><span>f</span></a>
+                        <a href="#" class="footer-social-link" aria-label="Twitter"><span>𝕏</span></a>
+                        <a href="#" class="footer-social-link" aria-label="Instagram"><span>📷</span></a>
+                        <a href="#" class="footer-social-link" aria-label="LinkedIn"><span>in</span></a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="find-donor.html">Find a Donor</a></li>
+                        <li><a href="register.html">Become a Donor</a></li>
+                        <li><a href="resources.html">Resources & FAQ</a></li>
+                        <li><a href="donate.html">Donate & Volunteer</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Legal & Support</h4>
+                    <ul class="footer-links">
+                        <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                        <li><a href="terms-of-use.html">Terms of Use</a></li>
+                        <li><a href="report-misuse.html">Report Misuse</a></li>
+                        <li><a href="#contact">Contact Us</a></li>
+                        <li><a href="resources.html#faq">Help & FAQ</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <ul class="footer-links">
+                        <li>Email: contact@nearbydonor.org</li>
+                        <li>Support: support@nearbydonor.org</li>
+                        <li>Emergency: +91-XXXX-XXXXXX</li>
+                        <li>Address: Mumbai, India</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>
+                    © 2024 NearbyDonor. All rights reserved. |
+                    <strong>This is a non-profit social service platform.</strong>
+                    Blood donation should always be voluntary and free.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="./script.js"></script>
+</body>
+
+</html>

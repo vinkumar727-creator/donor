@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Report misuse, fraud, or inappropriate activity on NearbyDonor. Help us maintain platform integrity.">
+    <title>Report Misuse - NearbyDonor</title>
+    <link rel="icon" type="image/png" href="./assets/images/nearbydonor_logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css">
+</head>
+
+<body>
+    <nav class="navbar" role="navigation" aria-label="Main navigation">
+        <div class="container navbar-container"><a href="index.html" class="navbar-brand"><img
+                    src="./assets/images/nearbydonor_logo_1764780411876.png" alt="NearbyDonor Logo"
+                    class="navbar-logo"><span>NearbyDonor</span></a><button class="navbar-toggle"
+                aria-label="Toggle navigation menu"><span class="navbar-toggle-bar"></span><span
+                    class="navbar-toggle-bar"></span><span class="navbar-toggle-bar"></span></button>
+            <ul class="navbar-menu">
+                <li><a href="index.html" class="navbar-link">Home</a></li>
+                <li><a href="find-donor.html" class="navbar-link">Find Donor</a></li>
+                <li><a href="about.html" class="navbar-link">About</a></li>
+                <li><a href="login.html" class="btn btn-secondary btn-sm">Login</a></li>
+                <li><a href="register.html" class="btn btn-primary btn-sm">Register</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="section">
+        <div class="container" style="max-width: 700px;">
+            <div class="card">
+                <h1>Report Misuse</h1>
+                <p class="text-gray-600" style="margin-bottom: 2rem;">Help us maintain the integrity of NearbyDonor by
+                    reporting suspicious or inappropriate activity.</p>
+
+                <div class="alert alert-danger"><strong>⚠️ Zero Tolerance Policy:</strong> We have zero tolerance for
+                    fraud, commercial blood selling, harassment, or any misuse of this life-saving platform. All reports
+                    are taken seriously.</div>
+
+                <h3>What to Report</h3>
+                <ul style="margin-left: 1.5rem; color: var(--color-gray-700); margin-bottom: 2rem;">
+                    <li>Commercial sale or purchase of blood</li>
+                    <li>Fraudulent or fake donation requests</li>
+                    <li>Harassment or inappropriate communication</li>
+                    <li>Spam or unsolicited marketing</li>
+                    <li>Fake accounts or impersonation</li>
+                    <li>Any illegal or unethical behavior</li>
+                </ul>
+
+                <form id="reportForm" data-validate>
+                    <div class="form-group"><label for="reportType" class="form-label form-label-required">Type of
+                            Incident</label><select id="reportType" name="type" class="form-select" required>
+                            <option value="">Select Type</option>
+                            <option value="fraud">Fraud or Scam</option>
+                            <option value="commercial">Commercial Blood Selling</option>
+                            <option value="harassment">Harassment</option>
+                            <option value="spam">Spam</option>
+                            <option value="fake-account">Fake Account</option>
+                            <option value="other">Other</option>
+                        </select><span class="form-error"></span></div>
+
+                    <div class="form-group"><label for="userReported" class="form-label">User/Account Being Reported (if
+                            applicable)</label><input type="text" id="userReported" name="user" class="form-input"
+                            placeholder="Username, email, or phone number"></div>
+
+                    <div class="form-group"><label for="description" class="form-label form-label-required">Description
+                            of Incident</label><textarea id="description" name="description" class="form-textarea"
+                            rows="6" placeholder="Please provide detailed information about the incident..."
+                            required></textarea><span class="form-help">Include dates, times, and any relevant
+                            details</span><span class="form-error"></span></div>
+
+                    <div class="form-group"><label for="evidence" class="form-label">Evidence (optional)</label><input
+                            type="file" id="evidence" name="evidence" class="form-input" accept="image/*,.pdf"
+                            multiple><span class="form-help">Upload screenshots, messages, or other proof (max 5 files,
+                            10MB each)</span></div>
+
+                    <div class="form-group"><label for="reporterEmail" class="form-label form-label-required">Your Email
+                            (for follow-up)</label><input type="email" id="reporterEmail" name="email"
+                            class="form-input" placeholder="yourname@example.com" required><span class="form-help">We'll
+                            contact you only if we need more information</span><span class="form-error"></span></div>
+
+                    <div class="form-group"><label class="form-check-label"><input type="checkbox" name="anonymous"
+                                class="form-checkbox" checked>Keep my report anonymous (hide my identity from the
+                            reported user)</label></div>
+
+                    <button type="submit" class="btn btn-danger btn-block btn-lg"
+                        onclick="event.preventDefault(); alert('Report submitted successfully! Our team will investigate. (Demo)'); document.getElementById('reportForm').reset();">Submit
+                        Report</button>
+                </form>
+
+                <div class="alert alert-info mt-6"><strong>What Happens Next?</strong>
+                    <ol style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                        <li>Our team will review your report within 24-48 hours</li>
+                        <li>We'll investigate the incident and gather information</li>
+                        <li>Appropriate action will be taken (warning, suspension, or ban)</li>
+                        <li>You'll receive an update via email</li>
+                        <li>Serious cases may be reported to law enforcement</li>
+                    </ol>
+                </div>
+
+                <h3 style="margin-top: 2rem;">Confidentiality</h3>
+                <p class="text-gray-700">All reports are treated confidentially. Your identity will be protected unless
+                    disclosure is required by law.</p>
+
+                <h3 style="margin-top: 2rem;">Emergency? Contact Authorities</h3>
+                <p class="text-gray-700">If you're in immediate danger or facing a criminal situation, please contact
+                    local law enforcement immediately:<br><strong>Police: 100 | Emergency: 112</strong></p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-bottom" style="padding-top: 0; border-top: none;">
+                <p>© 2024 NearbyDonor. All rights reserved. | <a href="privacy-policy.html">Privacy</a> | <a
+                        href="terms-of-use.html">Terms</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="./script.js"></script>
+</body>
+
+</html>

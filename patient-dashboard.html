@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Patient Dashboard - Create blood donation requests and find matching donors on NearbyDonor.">
+    <title>Patient Dashboard - NearbyDonor</title>
+    <link rel="icon" type="image/png" href="./assets/images/nearbydonor_logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css">
+</head>
+
+<body>
+    <nav class="navbar" role="navigation" aria-label="Main navigation">
+        <div class="container navbar-container"><a href="index.html" class="navbar-brand"><img
+                    src="./assets/images/nearbydonor_logo_1764780411876.png" alt="NearbyDonor Logo"
+                    class="navbar-logo"><span>NearbyDonor</span></a><button class="navbar-toggle"
+                aria-label="Toggle navigation menu"><span class="navbar-toggle-bar"></span><span
+                    class="navbar-toggle-bar"></span><span class="navbar-toggle-bar"></span></button>
+            <ul class="navbar-menu">
+                <li><a href="index.html" class="navbar-link">Home</a></li>
+                <li><a href="patient-dashboard.html" class="navbar-link">My Dashboard</a></li>
+                <li><a href="find-donor.html" class="navbar-link">Find Donors</a></li>
+                <li><a href="resources.html" class="navbar-link">Resources</a></li>
+                <li><a href="#" class="navbar-link"
+                        onclick="alert('Logout successful! (Demo)'); window.location.href='index.html';">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="section-sm" style="background: linear-gradient(135deg, #fff5f7 0%, #ffffff 100%);">
+        <div class="container">
+            <h1>Patient Dashboard</h1>
+            <p class="text-gray-600">Manage your blood donation requests and connect with donors</p>
+        </div>
+    </section>
+
+    <section class="section-sm">
+        <div class="container">
+            <div class="grid grid-cols-3 gap-4">
+                <div class="card text-center">
+                    <div class="stat-number" style="font-size: 2rem;">2</div>
+                    <div class="stat-label">Active Requests</div>
+                </div>
+                <div class="card text-center">
+                    <div class="stat-number" style="font-size: 2rem; color: var(--color-success);">5</div>
+                    <div class="stat-label">Matches Found</div>
+                </div>
+                <div class="card text-center">
+                    <div class="stat-number" style="font-size: 2rem;">1</div>
+                    <div class="stat-label">Fulfilled</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="grid grid-cols-1 gap-8" style="grid-template-columns: 2fr 1fr;">
+                <div>
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Create New Request</h3>
+                            <p class="text-gray-600">Submit a request to find blood donors</p>
+                        </div>
+
+                        <form id="requestForm" data-validate>
+                            <h4 style="margin-bottom: 1rem;">Hospital Information</h4>
+                            <div class="form-group"><label for="hospitalName"
+                                    class="form-label form-label-required">Hospital Name</label><input type="text"
+                                    id="hospitalName" name="hospital" class="form-input" placeholder="City Hospital"
+                                    required><span class="form-error"></span></div>
+
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="form-group"><label for="hospitalCity"
+                                        class="form-label form-label-required">City</label><input type="text"
+                                        id="hospitalCity" name="city" class="form-input" placeholder="Mumbai"
+                                        required><span class="form-error"></span></div>
+                                <div class="form-group"><label for="hospitalArea"
+                                        class="form-label">Area/Locality</label><input type="text" id="hospitalArea"
+                                        name="area" class="form-input" placeholder="Andheri"></div>
+                            </div>
+
+                            <h4 style="margin-top: 2rem; margin-bottom: 1rem;">Patient Details</h4>
+                            <div class="form-group"><label for="patientName"
+                                    class="form-label form-label-required">Patient Name</label><input type="text"
+                                    id="patientName" name="patientName" class="form-input"
+                                    placeholder="Name or initials" required><span class="form-help">You may use initials
+                                    for privacy</span><span class="form-error"></span></div>
+
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="form-group"><label for="patientAge" class="form-label">Age</label><input
+                                        type="number" id="patientAge" name="age" class="form-input" placeholder="25"
+                                        min="0"></div>
+                                <div class="form-group"><label for="patientGender"
+                                        class="form-label">Gender</label><select id="patientGender" name="gender"
+                                        class="form-select">
+                                        <option value="">Select</option>
+                                        <option value="Male">Male</option>
+                                        <option value="Female">Female</option>
+                                        <option value="Other">Other</option>
+                                    </select></div>
+                            </div>
+
+                            <h4 style="margin-top: 2rem; margin-bottom: 1rem;">Blood Requirement</h4>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="form-group"><label for="reqBloodGroup"
+                                        class="form-label form-label-required">Blood Group Needed</label><select
+                                        id="reqBloodGroup" name="bloodGroup" class="form-select" required>
+                                        <option value="">Select</option>
+                                        <option value="A+">A+</option>
+                                        <option value="A-">A-</option>
+                                        <option value="B+">B+</option>
+                                        <option value="B-">B-</option>
+                                        <option value="AB+">AB+</option>
+                                        <option value="AB-">AB-</option>
+                                        <option value="O+">O+</option>
+                                        <option value="O-">O-</option>
+                                    </select><span class="form-error"></span></div>
+                                <div class="form-group"><label for="units" class="form-label form-label-required">Units
+                                        Required</label><input type="number" id="units" name="units" class="form-input"
+                                        min="1" value="1" required><span class="form-error"></span></div>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="form-group"><label for="needDate"
+                                        class="form-label form-label-required">Date Needed</label><input type="date"
+                                        id="needDate" name="date" class="form-input" required><span
+                                        class="form-error"></span></div>
+                                <div class="form-group"><label for="urgency"
+                                        class="form-label form-label-required">Urgency Level</label><select id="urgency"
+                                        name="urgency" class="form-select" required>
+                                        <option value="">Select</option>
+                                        <option value="Emergency">🔴 Emergency (24hrs)</option>
+                                        <option value="Urgent">🟡 Urgent (2-3 days)</option>
+                                        <option value="Scheduled">🟢 Scheduled (1 week+)</option>
+                                    </select><span class="form-error"></span></div>
+                            </div>
+
+                            <div class="form-group"><label for="additionalInfo" class="form-label">Additional
+                                    Information</label><textarea id="additionalInfo" name="info" class="form-textarea"
+                                    rows="3" placeholder="Any additional details..."></textarea></div>
+
+                            <div class="form-group"><label for="doctorContact" class="form-label">Doctor Contact
+                                    (optional)</label><input type="tel" id="doctorContact" name="doctor"
+                                    class="form-input" placeholder="Doctor's phone number"></div>
+
+                            <button type="submit" class="btn btn-primary btn-block btn-lg"
+                                onclick="event.preventDefault(); alert('Request created successfully! Searching for donors... (Demo)'); document.getElementById('requestForm').reset();">Create
+                                Request</button>
+                        </form>
+                    </div>
+
+                    <div class="card mt-8">
+                        <div class="card-header">
+                            <h3 class="card-title">My Requests</h3>
+                        </div>
+                        <div class="donor-card">
+                            <div class="donor-header">
+                                <div>
+                                    <h4 style="margin: 0;">O+ Blood Needed - Lilavati Hospital</h4>
+                                    <p class="text-gray-600" style="font-size: 0.875rem; margin: 0.25rem 0 0 0;">Mumbai,
+                                        Andheri • Created 2 days ago</p>
+                                </div><span class="badge badge-warning">Urgent</span>
+                            </div>
+                            <div class="donor-details" style="margin: 1rem 0;">
+                                <div class="donor-detail-item">Date Needed: <strong>Dec 10, 2024</strong></div>
+                                <div class="donor-detail-item">Units: <strong>1</strong></div>
+                                <div class="donor-detail-item">Matches: <strong>3 donors</strong></div>
+                            </div>
+                            <div class="flex gap-3"><button class="btn btn-primary btn-sm"
+                                    onclick="alert('View 3 matching donors (Demo)')">View Matches</button><button
+                                    class="btn btn-outline btn-sm"
+                                    onclick="alert('Request updated (Demo)')">Edit</button><button
+                                    class="btn btn-outline btn-sm"
+                                    onclick="confirm('Mark as fulfilled?') && alert('Request fulfilled! (Demo)')">Mark
+                                    Fulfilled</button></div>
+                        </div>
+
+                        <div class="donor-card">
+                            <div class="donor-header">
+                                <div>
+                                    <h4 style="margin: 0;">AB+ Blood Needed - City Hospital</h4>
+                                    <p class="text-gray-600" style="font-size: 0.875rem; margin: 0.25rem 0 0 0;">Pune,
+                                        Kothrud • Created 1 week ago</p>
+                                </div><span class="badge badge-success">Fulfilled</span>
+                            </div>
+                            <div class="donor-details" style="margin: 1rem 0;">
+                                <div class="donor-detail-item">Date Needed: <strong>Nov 28, 2024</strong></div>
+                                <div class="donor-detail-item">Units: <strong>2</strong></div>
+                                <div class="donor-detail-item">Fulfilled by: <strong>Donor R***</strong></div>
+                            </div>
+                            <div class="alert alert-success" style="margin: 0; font-size: 0.875rem;">✅ Successfully
+                                completed on Nov 27, 2024</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="card">
+                        <h4 style="margin-bottom: 1rem;">Quick Actions</h4>
+                        <div class="flex flex-col gap-3"><a href="find-donor.html" class="btn btn-outline btn-block">🔍
+                                Search Donors Manually</a><a href="resources.html#faq"
+                                class="btn btn-outline btn-block">❓ Help & FAQ</a><a href="donate.html"
+                                class="btn btn-outline btn-block">💝 Support NearbyDonor</a></div>
+                    </div>
+
+                    <div class="card mt-6">
+                        <h4 style="margin-bottom: 1rem;">Important Guidelines</h4>
+                        <ul style="margin-left: 1.5rem; font-size: 0.875rem; color: var(--color-gray-700);">
+                            <li style="margin-bottom: 0.5rem;">Always verify donor identity</li>
+                            <li style="margin-bottom: 0.5rem;">Meet at registered hospital/blood bank</li>
+                            <li style="margin-bottom: 0.5rem;">Never pay for blood donation</li>
+                            <li style="margin-bottom: 0.5rem;">Report suspicious activity</li>
+                            <li style="margin-bottom: 0.5rem;">Keep your request information accurate</li>
+                        </ul>
+                    </div>
+
+                    <div class="card mt-6"
+                        style="background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%); color: white;">
+                        <h4 style="color: white;">Need Immediate Help?</h4>
+                        <p style="opacity: 0.95; font-size: 0.875rem;">For emergencies, contact your hospital's blood
+                            bank directly and call emergency services.</p>
+                        <p style="font-weight: bold; margin: 0;">Emergency: 108</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>NearbyDonor</h4>
+                    <p>A non-profit social service platform created to connect patients with voluntary blood donors and
+                        save lives.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="find-donor.html">Find a Donor</a></li>
+                        <li><a href="resources.html">Resources</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <ul class="footer-links">
+                        <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                        <li><a href="terms-of-use.html">Terms of Use</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <ul class="footer-links">
+                        <li>Email: contact@nearbydonor.org</li>
+                        <li>Support: support@nearbydonor.org</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2024 NearbyDonor. All rights reserved. | <strong>This is a non-profit social service
+                        platform.</strong></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="./script.js"></script>
+</body>
+
+</html>

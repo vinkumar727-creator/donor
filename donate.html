@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Support NearbyDonor through donations and volunteering. Help us save more lives across India.">
+    <title>Donate & Support - NearbyDonor</title>
+    <link rel="icon" type="image/png" href="./assets/images/nearbydonor_logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css">
+</head>
+
+<body>
+    <nav class="navbar" role="navigation" aria-label="Main navigation">
+        <div class="container navbar-container"><a href="index.html" class="navbar-brand"><img
+                    src="./assets/images/nearbydonor_logo_1764780411876.png" alt="NearbyDonor Logo"
+                    class="navbar-logo"><span>NearbyDonor</span></a><button class="navbar-toggle"
+                aria-label="Toggle navigation menu"><span class="navbar-toggle-bar"></span><span
+                    class="navbar-toggle-bar"></span><span class="navbar-toggle-bar"></span></button>
+            <ul class="navbar-menu">
+                <li><a href="index.html" class="navbar-link">Home</a></li>
+                <li><a href="find-donor.html" class="navbar-link">Find Donor</a></li>
+                <li><a href="about.html" class="navbar-link">About</a></li>
+                <li><a href="resources.html" class="navbar-link">Resources</a></li>
+                <li><a href="donate.html" class="navbar-link">Support Us</a></li>
+                <li><a href="login.html" class="btn btn-secondary btn-sm">Login</a></li>
+                <li><a href="register.html" class="btn btn-primary btn-sm">Register</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="hero" style="padding: 4rem 0;">
+        <div class="container text-center">
+            <h1>Support Our Mission</h1>
+            <p class="hero-subtitle">Help us save more lives by supporting NearbyDonor's operations</p>
+        </div>
+    </section>
+
+    <section class="section bg-white">
+        <div class="container">
+            <div class="grid grid-cols-2 gap-8">
+                <div class="card">
+                    <h3>Make a Monetary Donation</h3>
+                    <p class="text-gray-600 mb-6">Your contribution helps us maintain the platform, reach more
+                        communities, and save more lives. Every rupee counts!</p>
+                    <div class="grid grid-cols-3 gap-3 mb-4"><button class="btn btn-outline"
+                            onclick="selectAmount(500)">₹500</button><button class="btn btn-outline"
+                            onclick="selectAmount(1000)">₹1,000</button><button class="btn btn-outline"
+                            onclick="selectAmount(2500)">₹2,500</button></div>
+                    <div class="form-group"><label class="form-label">Custom Amount (₹)</label><input type="number"
+                            id="customAmount" class="form-input" placeholder="Enter amount" min="100"></div><button
+                        class="btn btn-primary btn-block btn-lg"
+                        onclick="alert('Payment gateway coming soon! (Demo)')">Donate Now</button>
+                    <div class="alert alert-info mt-4" style="font-size: 0.875rem;"><strong>🔒 Secure Payment:</strong>
+                        All transactions are secure and encrypted. Tax deduction certificates provided.</div>
+                </div>
+                <div class="card">
+                    <h3>How Your Donation Helps</h3>
+                    <div style="margin-top: 1.5rem;">
+                        <div style="margin-bottom: 1.5rem;">
+                            <div class="flex items-center gap-3 mb-2">
+                                <div
+                                    style="width: 40px; height: 40px; border-radius: 50%; background: var(--color-primary-alpha); display: flex; align-items: center; justify-content: center; color: var(--color-primary); font-weight: bold;">
+                                    1</div>
+                                <h4 style="margin: 0;">Platform Maintenance</h4>
+                            </div>
+                            <p class="text-gray-600" style="margin-left: 52px;">Keep servers running 24/7 for emergency
+                                access</p>
+                        </div>
+                        <div style="margin-bottom: 1.5rem;">
+                            <div class="flex items-center gap-3 mb-2">
+                                <div
+                                    style="width: 40px; height: 40px; border-radius: 50%; background: var(--color-primary-alpha); display: flex; align-items: center; justify-content: center; color: var(--color-primary); font-weight: bold;">
+                                    2</div>
+                                <h4 style="margin: 0;">Awareness Campaigns</h4>
+                            </div>
+                            <p class="text-gray-600" style="margin-left: 52px;">Reach more donors and patients through
+                                marketing</p>
+                        </div>
+                        <div style="margin-bottom: 1.5rem;">
+                            <div class="flex items-center gap-3 mb-2">
+                                <div
+                                    style="width: 40px; height: 40px; border-radius: 50%; background: var(--color-primary-alpha); display: flex; align-items: center; justify-content: center; color: var(--color-primary); font-weight: bold;">
+                                    3</div>
+                                <h4 style="margin: 0;">Technology Development</h4>
+                            </div>
+                            <p class="text-gray-600" style="margin-left: 52px;">Build new features and mobile apps</p>
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-3 mb-2">
+                                <div
+                                    style="width: 40px; height: 40px; border-radius: 50%; background: var(--color-primary-alpha); display: flex; align-items: center; justify-content: center; color: var(--color-primary); font-weight: bold;">
+                                    4</div>
+                                <h4 style="margin: 0;">Community Support</h4>
+                            </div>
+                            <p class="text-gray-600" style="margin-left: 52px;">Organize blood donation camps and events
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <h2 class="text-center mb-8">Volunteer with Us</h2>
+            <div class="grid grid-cols-3 gap-6">
+                <div class="card text-center">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">🎯</div>
+                    <h4>Organize Blood Camps</h4>
+                    <p class="text-gray-600 mb-4">Help organize local blood donation drives in your community</p><button
+                        class="btn btn-outline btn-sm"
+                        onclick="alert('Volunteer form coming soon! (Demo)')">Apply</button>
+                </div>
+                <div class="card text-center">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">📢</div>
+                    <h4>Spread Awareness</h4>
+                    <p class="text-gray-600 mb-4">Become an ambassador and promote blood donation</p><button
+                        class="btn btn-outline btn-sm"
+                        onclick="alert('Volunteer form coming soon! (Demo)')">Apply</button>
+                </div>
+                <div class="card text-center">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">💻</div>
+                    <h4>Tech Volunteers</h4>
+                    <p class="text-gray-600 mb-4">Contribute to platform development and improvements</p><button
+                        class="btn btn-outline btn-sm"
+                        onclick="alert('Volunteer form coming soon! (Demo)')">Apply</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section bg-white">
+        <div class="container">
+            <div class="card"
+                style="background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%); color: white; text-align: center; padding: 3rem;">
+                <h2 style="color: white;">Corporate Partnerships</h2>
+                <p style="font-size: 1.25rem; margin-bottom: 2rem; opacity: 0.95;">Partner with NearbyDonor for
+                    corporate social responsibility initiatives</p><a href="#contact"
+                    class="btn btn-secondary btn-lg">Get in Touch</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>NearbyDonor</h4>
+                    <p>A non-profit social service platform created to connect patients with voluntary blood donors and
+                        save lives.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="find-donor.html">Find a Donor</a></li>
+                        <li><a href="resources.html">Resources</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <ul class="footer-links">
+                        <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                        <li><a href="terms-of-use.html">Terms of Use</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <ul class="footer-links">
+                        <li>Email: contact@nearbydonor.org</li>
+                        <li>Support: support@nearbydonor.org</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2024 NearbyDonor. All rights reserved. | <strong>This is a non-profit social service
+                        platform.</strong></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="./script.js"></script>
+    <script>function selectAmount(amt) { document.getElementById('customAmount').value = amt; }</script>
+</body>
+
+</html>
